@@ -1,0 +1,44 @@
+class TestEditTitle(BoardTestCase):
+    """F2-C2: правка заголовка — UPDATE той же записи, ID стабилен, сосед не меняется."""
+
+    def test_c2_edit_title_updates_same_record(self):
+        id_a, id_b = self.seed_two_cards()
+        rows_before = read_cards(self.db_path)
+        root = self.launch_board()
+
+        self.assertTrue(
+            hasattr(root, "open_edit_dialog"),
+            "У окна доски нет метода open_edit_dialog(card_id) (тестовый интерфейс F2 из scope)",
+        )
+
+        self.select_card(root, card_widget(root, id_a))
+        dialog = self.open_edit_dialog(root, id_a)
+
+        title_entry = qa_driver.find_widget(dialog, (tk.Entry, ttk.Entry))
+        title_entry.delete(0, "end")
+        title_entry.insert(0, "Новый заголовок")
+        qa_driver.click(dialog, "OK")
+        root.update()
+
+        self.assertFalse(dialog_alive(dialog), "C2: диалог редактирования не закрылся после OK")
+
+        card_a = card_widget(root, id_a)
+        qa_driver.expect_behavior(
+            "C2.заголовок карточки A на доске", "Новый заголовок" in card_label_texts(card_a), True
+        )
+
+        rows_after = read_cards(self.db_path)
+        self.assertEqual(len(rows_after), 2, "C2: вместо UPDATE создана новая запись (записей != 2)")
+        row_a_before = next(row for row in rows_before if row["id"] == id_a)
+        row_a_after = next(row for row in rows_after if row["id"] == id_a)
+        row_b_before = next(row for row in rows_before if row["id"] == id_b)
+        row_b_after = next(row for row in rows_after if row["id"] == id_b)
+
+        qa_driver.expect_behavior("C2.id карточки A в БД", row_a_after["id"], id_a)
+        qa_driver.expect_behavior("C2.title карточки A в БД", row_a_after["title"], "Новый заголовок")
+        qa_driver.expect_behavior("C2.description карточки A не изменилось", row_a_after["description"], row_a_before["description"])
+        qa_driver.expect_behavior("C2.status карточки A не изменился", row_a_after["status"], row_a_before["status"])
+        qa_driver.expect_behavior("C2.position карточки A не изменился", row_a_after["position"], row_a_before["position"])
+        qa_driver.expect_behavior("C2.запись карточки B полностью без изменений", row_b_after, row_b_before)
+
+

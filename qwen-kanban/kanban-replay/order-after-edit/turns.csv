@@ -1,0 +1,76 @@
+﻿Ход,Инструмент,Файл или команда,Код выхода,Секунды
+1,read_file,kanban.py,0,25.5
+2,write_file,checks/test_edit_order.py,0,121.6
+3,run_test,xvfb-run -a /usr/bin/python3 checks/test_edit_order.py,1,30.2
+4,edit,kanban.py,0,18.2
+5,run_test,xvfb-run -a /usr/bin/python3 checks/test_edit_order.py,0,6.2
+6,write_file,checks/test_regression.py,0,40.3
+7,run_test,xvfb-run -a /usr/bin/python3 checks/test_regression.py,1,16.5
+8,edit,checks/test_regression.py,0,13.7
+9,run_test,xvfb-run -a /usr/bin/python3 checks/test_regression.py,1,4.2
+10,run_test,"xvfb-run -a /usr/bin/python3 -c '
+import sys, tkinter as tk
+root = tk.Tk()
+top = tk.Toplevel(root)
+t = tk.Text(top)
+t.pack()
+log = []
+t.bind(""<Return>"", lambda e: (log.append(""hit""), t.insert(""insert"", ""\n""), ""break"")[-1])
+t.insert(""1.0"", ""x"")
+root.update()
+t.focus_force(); root.update()
+t.event_generate(""<Return>"", when=""now"")
+root.update()
+print(""log:"", log, ""text:"", repr(t.get(""1.0"", ""end-1c"")))
+root.destroy()
+'",0,18.6
+11,edit,checks/test_regression.py,0,10.6
+12,run_test,xvfb-run -a /usr/bin/python3 checks/test_regression.py,1,3.8
+13,run_test,"xvfb-run -a /usr/bin/python3 -c '
+import sys, tempfile, os
+sys.path.insert(0, ""/work"")
+import kanban
+fd, path = tempfile.mkstemp(suffix="".db""); os.close(fd); os.remove(path)
+kanban.init_database(path)
+app = kanban.KanbanApp(path)
+d = kanban.CardDialog(app, status=""todo"")
+app.update()
+d.description_text.insert(""1.0"", ""x"")
+d.update_idletasks()
+print(""marks:"", d.description_text.index(""insert""))
+hit = []
+orig = d._on_return
+d.description_text.bind(""<Return>"", lambda e: (hit.append(1), orig(e))[1], add=True)
+d.description_text.focus_force()
+app.update()
+d.description_text.event_generate(""<Return>"", when=""now"")
+app.update()
+print(""hit:"", hit, ""text:"", repr(d.description_text.get(""1.0"", ""end-1c"")))
+print(""bindings:"", d.description_text.bind(""<Return>""))
+app.destroy()
+os.remove(path)
+'",0,14.9
+14,edit,checks/test_regression.py,0,25.7
+15,run_test,xvfb-run -a /usr/bin/python3 checks/test_regression.py,1,9.5
+16,edit,checks/test_regression.py,0,59.7
+17,edit,checks/test_regression.py,0,16.0
+18,edit,checks/test_regression.py,0,6.2
+19,edit,checks/test_regression.py,0,8.2
+20,run_test,xvfb-run -a /usr/bin/python3 checks/test_regression.py,0,3.0
+21,run_test,xvfb-run -a /usr/bin/python3 checks/test_edit_order.py && xvfb-run -a /usr/bin/python3 checks/test_regression.py && ls -la /work && git -C /work status --short 2>/dev/null || true,0,6.1
+22,run_test,"sqlite3 /work/kanban.db ""SELECT id, text, description, status, position FROM cards;""",127,13.6
+23,run_test,"/usr/bin/python3 -c ""
+import sqlite3
+c = sqlite3.connect('/work/kanban.db')
+for r in c.execute('SELECT id, text, description, status, position FROM cards ORDER BY id'):
+    print(r)
+""",0,3.6
+24,run_test,"/usr/bin/python3 -c ""
+import sqlite3
+c = sqlite3.connect('/work/kanban.db')
+c.execute(\""DELETE FROM cards WHERE id = 1 AND text = 'T'\"")
+c.execute('DELETE FROM sqlite_sequence WHERE name = \'cards\'')
+c.commit()
+print('rows:', c.execute('SELECT COUNT(*) FROM cards').fetchone()[0])
+c.close()
+""",0,13.4

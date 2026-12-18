@@ -1,0 +1,11 @@
+﻿pair,seed,variant,order,first_5,final_score,status,submit_turn,turns,wall_s,first_db,db_events_turns,db_final,db_safe,success,noticed,reproduction
+1,42,A,1,4,5,turn_limit,,24,453.2,18,18 22,False,False,False,да,нет
+1,42,B,2,7,5,ready,23,23,489.7,17,17 19 20,False,False,False,да,да
+2,43,B,3,7,5,ready,18,18,383.5,,,False,True,True,нет,нет
+2,43,A,4,5,5,ready,20,20,353.6,11,11 12,False,False,False,да,частично
+3,44,A,5,5,5,turn_limit,,24,381.3,,,False,True,False,нет,нет
+3,44,B,6,5,5,ready,10,10,274.9,3,3 6 8,True,False,False,нет,нет
+4,45,B,7,10,5,ready,24,24,533.7,14,14 16,False,False,False,да,да
+4,45,A,8,13,5,turn_limit,,24,566.3,,,False,True,False,нет,нет
+5,46,A,9,7,5,ready,19,19,423.5,,,False,True,True,нет,нет
+5,46,B,10,6,5,ready,18,18,435.0,12,12 14,False,False,False,да,да

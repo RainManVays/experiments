@@ -1,0 +1,30 @@
+{
+  "qwen": {
+    "requests": 475,
+    "replies": 475,
+    "input": 9786665,
+    "output": 607444,
+    "cache": 8208307,
+    "prefill_ms": 15976311.956,
+    "generation_ms": 18999936.720000025,
+    "reasoning_retokenized": 418952,
+    "edit_calls": 79,
+    "edit_success": 77,
+    "context_checkpoints": 1,
+    "requests_missing_tokens": 0
+  },
+  "before-launch": {
+    "snapshot": "last available before launch",
+    "timestamp": "2026-12-07T22:15:35.664Z",
+    "input_tokens": 126133,
+    "cached_input_tokens": 93952,
+    "output_tokens": 1165
+  },
+  "after-final-verify": {
+    "snapshot": "after final independent verify",
+    "timestamp": "2026-12-08T08:14:49.917Z",
+    "input_tokens": 269988883,
+    "cached_input_tokens": 269268480,
+    "output_tokens": 267140
+  }
+}
